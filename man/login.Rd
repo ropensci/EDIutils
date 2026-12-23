@@ -4,7 +4,13 @@
 \alias{login}
 \title{Login to the EDI repository}
 \usage{
-login(userId = NULL, userPass = NULL, key = NULL, config = NULL)
+login(
+  userId = NULL,
+  userPass = NULL,
+  key = NULL,
+  config = NULL,
+  env = "production"
+)
 }
 \arguments{
 \item{userId}{(character) User identifier of an EDI data repository account.}
@@ -14,7 +20,11 @@ login(userId = NULL, userPass = NULL, key = NULL, config = NULL)
 \item{key}{(character) EDI-API access key.}
 
 \item{config}{(character) Path to config.txt, which contains \code{userId}
-and \code{userPass} or \code{key} (see details below)}
+and \code{userPass}, or \code{key}, and optionally \code{env} (see details below)}
+
+\item{env}{(character) Repository environment. Can be: "production",
+"staging", or "development". Only used for legacy username/password
+authentication.}
 }
 \value{
 (NULL) No return value. The token or API key is written to its respective environment variable.
@@ -29,7 +39,7 @@ will prompt for credentials.
 \code{config}: Supplying credentials in a file named config.txt facilitates
 authentication within automated/unassisted processes. Contents of this file
 should be new line separated and have the form "<argument> = <value>" (e.g.
-userId = myname or key = my_api_key).
+userId = myname, key = my_api_key, or env = staging).
 }
 \note{
 Legacy credentials login only works when authenticating with EDI credentials. 
@@ -61,6 +71,7 @@ login(key = "my_api_key")
 
 # Programmatically with legacy function arguments
 login(userId = "my_name", userPass = "my_secret")
+login(userId = "my_name", userPass = "my_secret", env = "staging")
 
 # Programmatically with a file containing credentials
 login(config = paste0(tempdir(), "/config.txt"))
